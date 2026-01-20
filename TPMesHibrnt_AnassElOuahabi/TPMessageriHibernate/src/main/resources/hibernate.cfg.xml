@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- JDBC Database connection settings -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/messagerie</property> <!-- Replace with your DB name -->
+        <property name="hibernate.connection.username">root</property> <!-- Replace with your MySQL username -->
+        <property name="hibernate.connection.password"></property> <!-- Replace with your MySQL password -->
+
+        <!-- SQL Dialect -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Show SQL in console -->
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- Format SQL queries -->
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Session context management -->
+        <property name="hibernate.current_session_context_class">thread</property>
+
+        <!-- Connection pool settings (optional if standalone) -->
+        <property name="hibernate.c3p0.min_size">5</property>
+        <property name="hibernate.c3p0.max_size">20</property>
+        <property name="hibernate.c3p0.timeout">300</property>
+        <property name="hibernate.c3p0.max_statements">50</property>
+        <property name="hibernate.c3p0.idle_test_period">3000</property>
+
+        <!-- Disable second-level cache (not used in this project) -->
+        <property name="hibernate.cache.use_second_level_cache">false</property>
+        <property name="hibernate.cache.use_query_cache">false</property>
+
+        <!-- Schema update strategy: validate, update, or create -->
+        <property name="hibernate.hbm2ddl.auto">update</property> <!-- Use "update" to update the schema, "create" to recreate -->
+
+        <!-- Entity mappings -->
+        <mapping class="org.example.tpmessagerihibernate.DAO.Message"/>
+        <mapping class="org.example.tpmessagerihibernate.DAO.Personne"/>
+
+    </session-factory>
+</hibernate-configuration>

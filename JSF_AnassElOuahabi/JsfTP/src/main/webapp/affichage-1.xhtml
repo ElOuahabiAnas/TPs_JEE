@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+   <title>Affichage des Nombres</title>
+   <h:outputStylesheet name="style.css"/>  <!-- Lien vers le fichier CSS -->
+</h:head>
+<h:body>
+   <div class="container">
+      <h1 class="title">Les cinq nombres suivants :</h1>
+      <h:panelGrid columns="5" styleClass="numbers-grid">
+         <ui:repeat value="#{bean.nombresSuivants}" var="num">
+            <h:outputText value="#{num}" styleClass="number-item"/>
+         </ui:repeat>
+      </h:panelGrid>
+
+      <h:commandLink value="Retour" action="formulaire-1.xhtml" styleClass="button"/>
+   </div>
+</h:body>
+</html>
